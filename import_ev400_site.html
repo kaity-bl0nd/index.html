@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#07090F">
+<title>import — Essential Verbs 400 Remake</title>
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#07090F;color:#F0EEE8;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ── VARS ── */
+:root{
+  --b0:#07090F;--b1:#0D1520;--b2:#1A2A3A;--b3:#2A4560;
+  --b5:#6A8BC6;--b6:#819EC4;--b7:#99B1C6;--b8:#B8D4EC;
+  --ink:#F0EEE8;--dim:rgba(240,238,232,0.42);--faint:rgba(240,238,232,0.07);
+  --en:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  --jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:52px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(20px,4vw,48px);
+  background:rgba(7,9,15,0.8);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:0.5px solid var(--faint);
+}
+.nav-logo{
+  font-family:var(--en);font-size:13px;letter-spacing:0.26em;
+  color:rgba(240,238,232,0.5);font-weight:400;
+}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2vw,28px)}
+.nav-link{
+  font-family:var(--en);font-size:12px;letter-spacing:0.04em;
+  color:var(--dim);transition:color .2s;
+}
+.nav-link:hover{color:var(--ink)}
+.nav-cta{
+  font-family:var(--en);font-size:12px;font-weight:500;
+  letter-spacing:0.06em;
+  padding:8px 20px;border-radius:20px;
+  background:var(--ink);color:var(--b0);
+  transition:opacity .2s;
+}
+.nav-cta:hover{opacity:0.88}
+.nav-hide{display:none}
+@media(min-width:640px){.nav-hide{display:flex;align-items:center;gap:clamp(16px,2vw,28px)}}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  display:grid;
+  grid-template-columns:1fr;
+  position:relative;overflow:hidden;
+}
+@media(min-width:860px){
+  .hero{ grid-template-columns:1fr 1fr; }
+}
+
+/* grid atmosphere */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(106,139,198,0.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(106,139,198,0.028) 1px,transparent 1px);
+  background-size:52px 52px;
+  pointer-events:none;z-index:0;
+}
+.hero-glow{
+  position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(42,69,96,0.42) 0%,rgba(26,42,58,0.1) 42%,transparent 68%);
+  top:50%;left:30%;transform:translate(-50%,-50%);
+  pointer-events:none;z-index:0;
+}
+
+/* LEFT */
+.hero-left{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(88px,12vh,130px) clamp(20px,4vw,56px) clamp(60px,8vh,80px) clamp(20px,4vw,48px);
+  border-right:none;
+}
+@media(min-width:860px){
+  .hero-left{
+    border-right:0.5px solid var(--faint);
+    padding:clamp(100px,14vh,140px) clamp(40px,4vw,56px) 80px clamp(32px,4vw,56px);
+  }
+}
+
+.hero-eyebrow{
+  font-family:var(--en);font-size:clamp(9px,0.7vw,10px);letter-spacing:0.2em;
+  color:var(--b6);margin-bottom:16px;
+  display:flex;align-items:center;gap:9px;
+  font-feature-settings:"kern" 1;
+}
+.ey-l{width:14px;height:0.5px;background:var(--b5);opacity:0.6;flex-shrink:0}
+
+.hero-title{
+  font-family:var(--jp);
+  font-size:clamp(34px,4.8vw,64px);
+  font-weight:700;line-height:1.06;letter-spacing:-0.03em;
+  margin-bottom:16px;
+  font-feature-settings:"kern" 1,"palt" 1;
+}
+.hero-title em{
+  font-style:italic;font-weight:300;color:var(--b7);
+  font-family:var(--en);letter-spacing:-0.035em;
+}
+.hero-sub{
+  font-family:var(--jp);font-size:clamp(13px,1.2vw,15px);
+  color:var(--dim);line-height:1.9;letter-spacing:0.04em;
+  max-width:360px;margin-bottom:28px;
+  font-feature-settings:"kern" 1,"palt" 1;
+}
+.hero-actions{
+  display:flex;flex-direction:column;gap:10px;align-items:flex-start;
+  margin-bottom:36px;
+}
+@media(min-width:480px){
+  .hero-actions{flex-direction:row;align-items:center}
+}
+.hero-meta{
+  display:flex;gap:0;padding-top:24px;
+  border-top:0.5px solid var(--faint);
+}
+.hm-st{
+  padding-right:20px;margin-right:20px;
+  border-right:0.5px solid var(--faint);
+}
+.hm-st:last-child{border-right:none;padding-right:0;margin-right:0}
+.hm-num{
+  font-family:var(--en);font-size:clamp(18px,2.2vw,24px);font-weight:300;
+  color:var(--ink);letter-spacing:-0.03em;line-height:1;
+  font-feature-settings:"kern" 1,"tnum" 1;
+}
+.hm-lbl{
+  font-family:var(--en);font-size:clamp(7px,0.6vw,8px);
+  letter-spacing:0.14em;color:var(--dim);margin-top:3px;
+}
+
+/* RIGHT — card */
+.hero-right{
+  position:relative;z-index:2;
+  background:#09101A;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(40px,6vh,64px) clamp(20px,4vw,48px);
+  min-height:480px;
+}
+@media(min-width:860px){
+  .hero-right{min-height:100svh}
+}
+.hero-right::before{
+  content:'';position:absolute;
+  width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(42,69,96,0.32) 0%,transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+
+/* floating pills */
+.hpill{
+  position:absolute;
+  font-family:var(--en);font-size:9px;letter-spacing:0.1em;
+  padding:5px 12px;
+  border:0.5px solid rgba(106,139,198,0.18);
+  color:rgba(153,177,198,0.44);
+  background:rgba(9,16,26,0.85);
+  border-radius:2px;pointer-events:none;z-index:6;white-space:nowrap;
+}
+.hp1{top:18%;right:6%}
+.hp2{bottom:22%;right:7%}
+.hp3{top:28%;left:4%}
+.hp4{bottom:30%;left:3%}
+@media(max-width:860px){
+  .hp3,.hp4{display:none}
+  .hp1{top:8%;right:3%}
+  .hp2{bottom:10%;right:3%}
+}
+
+/* ── FEATURES ACCORDION ── */
+.feat-accordion{
+  margin-top:48px;
+  border:0.5px solid var(--faint);
+  border-radius:16px;overflow:hidden;
+}
+.feat-item{
+  border-bottom:0.5px solid var(--faint);
+  position:relative;
+}
+.feat-item:last-child{border-bottom:none}
+.feat-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 28px;
+  background:rgba(13,21,32,0.4);
+  cursor:pointer;
+  transition:background .25s;
+  border:none;text-align:left;color:inherit;
+  -webkit-tap-highlight-color:transparent;
+  gap:16px;
+}
+.feat-trigger:hover,.feat-item.active .feat-trigger{
+  background:rgba(20,34,54,0.7);
+}
+.feat-trigger-left{display:flex;align-items:center;gap:20px;flex:1;min-width:0}
+.feat-trigger-idx{
+  font-family:var(--en);font-size:9px;letter-spacing:0.18em;
+  color:rgba(106,139,198,0.45);flex-shrink:0;
+  transition:color .25s;
+}
+.feat-item.active .feat-trigger-idx,
+.feat-trigger:hover .feat-trigger-idx{color:var(--b6)}
+.feat-trigger-title{
+  font-family:var(--jp);font-size:clamp(14px,1.5vw,17px);font-weight:700;
+  color:rgba(240,238,232,0.75);
+  font-feature-settings:"kern" 1,"palt" 1;
+  transition:color .25s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.feat-trigger:hover .feat-trigger-title,
+.feat-item.active .feat-trigger-title{color:#fff}
+.feat-trigger-arrow{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  border:0.5px solid rgba(106,139,198,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--en);font-size:13px;color:rgba(129,158,196,0.4);
+  transition:transform .35s cubic-bezier(0.4,0,0.2,1),
+             background .25s, color .25s, border-color .25s;
+}
+.feat-item.active .feat-trigger-arrow,
+.feat-trigger:hover .feat-trigger-arrow{
+  background:rgba(106,139,198,0.12);
+  border-color:rgba(106,139,198,0.4);
+  color:var(--b7);
+}
+.feat-item.active .feat-trigger-arrow{
+  transform:rotate(45deg);
+  background:rgba(106,139,198,0.18);
+}
+/* expandable body */
+.feat-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .45s cubic-bezier(0.4,0,0.2,1);
+}
+.feat-item.active .feat-body{max-height:200px}
+.feat-body-inner{
+  padding:4px 28px 24px 68px;
+  font-family:var(--jp);font-size:clamp(12px,1.1vw,14px);
+  color:var(--dim);line-height:1.85;
+  font-feature-settings:"kern" 1,"palt" 1;
+}
+@media(max-width:600px){
+  .feat-trigger{padding:18px 20px}
+  .feat-body-inner{padding:4px 20px 20px 20px}
+  .feat-trigger-left{gap:14px}
+}
+
+/* ── FLOATING IMAGE OVERLAY ── */
+.feat-float-img{
+  position:fixed;
+  pointer-events:none;z-index:200;
+  width:clamp(220px,28vw,360px);
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 24px 80px rgba(7,9,15,0.85),
+             0 4px 20px rgba(7,9,15,0.5),
+             inset 0 0 0 0.5px rgba(129,158,196,0.12);
+  opacity:0;
+  transform:scale(0.9) translateY(12px);
+  transition:opacity .3s cubic-bezier(0.4,0,0.2,1),
+             transform .35s cubic-bezier(0.4,0,0.2,1);
+  will-change:transform,opacity;
+  top:0;left:0; /* positioned via JS */
+}
+.feat-float-img.visible{
+  opacity:1;
+  transform:scale(1) translateY(0);
+}
+.feat-float-img svg,.feat-float-img img{
+  display:block;width:100%;
+  aspect-ratio:4/3;
+}
+.feat-float-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:12px 14px;
+  background:linear-gradient(to top,rgba(7,9,15,0.85),transparent);
+  font-family:var(--en);font-size:9px;letter-spacing:0.12em;
+  color:rgba(153,177,198,0.6);
+}
+
+/* ── PACKAGE SECTION ── */
+.pkg-section{
+  display:grid;grid-template-columns:1fr;gap:48px;align-items:center;
+}
+@media(min-width:800px){
+  .pkg-section{grid-template-columns:1fr 1fr}
+}
+.pkg-section-visual{
+  display:flex;justify-content:center;position:relative;
+}
+/*
+  ╔══════════════════════════════════════════════════════╗
+  ║  PACKAGE IMAGE SLOT 2 (セクション内)                  ║
+  ║  .pkg-section-visual の中に <img class="pkg-img"> を ║
+  ║  追加するだけで表示されます                           ║
+  ╚══════════════════════════════════════════════════════╝
+*/
+.pkg-section-placeholder{
+  width:clamp(220px,45vw,340px);
+  aspect-ratio:3/4;border-radius:20px;
+  border:1px dashed rgba(106,139,198,0.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;
+  background:rgba(13,21,32,0.5);
+  color:rgba(129,158,196,0.3);
+  font-family:var(--en);font-size:9px;letter-spacing:0.14em;
+  position:relative;overflow:hidden;
+}
+.pkg-section-placeholder::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 40%,rgba(42,69,96,0.25) 0%,transparent 65%);
+}
+.pkg-section-img{
+  width:clamp(220px,45vw,340px);
+  border-radius:20px;
+  box-shadow:0 24px 72px rgba(7,9,15,0.8),0 4px 20px rgba(7,9,15,0.5);
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials{overflow:hidden;position:relative}
+.testimonials::before,
+.testimonials::after{
+  content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none;
+}
+.testimonials::before{left:0;background:linear-gradient(90deg,#07090F,transparent)}
+.testimonials::after{right:0;background:linear-gradient(270deg,#07090F,transparent)}
+.testi-track{
+  display:flex;gap:16px;width:max-content;
+  animation:scroll-x 40s linear infinite;
+  padding:4px 0;
+}
+.testi-track:hover{animation-play-state:paused}
+.testi-card{
+  width:280px;flex-shrink:0;
+  background:rgba(13,21,32,0.7);
+  border:0.5px solid rgba(106,139,198,0.1);
+  border-radius:12px;padding:20px 20px;
+}
+.testi-name{
+  font-family:var(--en);font-size:12px;font-weight:500;
+  color:var(--ink);margin-bottom:3px;letter-spacing:0.02em;
+}
+.testi-handle{
+  font-family:var(--en);font-size:10px;
+  color:rgba(153,177,198,0.4);margin-bottom:12px;
+}
+.testi-text{
+  font-family:var(--jp);font-size:12px;color:var(--dim);
+  line-height:1.75;font-feature-settings:"kern" 1,"palt" 1;
+}
+
+/* ── PRICING ── */
+.pricing-card{
+  max-width:480px;margin:48px auto 0;
+  background:rgba(13,21,32,0.7);
+  border:0.5px solid rgba(106,139,198,0.15);
+  border-radius:20px;padding:clamp(28px,4vw,48px);
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.pricing-card::before{
+  content:'';position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(42,69,96,0.3) 0%,transparent 65%);
+  top:-80px;left:50%;transform:translateX(-50%);pointer-events:none;
+}
+.pricing-eyebrow{
+  font-family:var(--en);font-size:9px;letter-spacing:0.2em;
+  color:var(--b6);margin-bottom:16px;
+}
+.pricing-title{
+  font-family:var(--jp);font-size:clamp(16px,2vw,20px);font-weight:700;
+  color:var(--ink);margin-bottom:8px;line-height:1.5;
+  font-feature-settings:"kern" 1,"palt" 1;
+}
+.pricing-price{
+  font-family:var(--en);font-size:clamp(48px,7vw,72px);font-weight:300;
+  color:var(--ink);letter-spacing:-0.04em;line-height:1;margin:24px 0 6px;
+  font-feature-settings:"kern" 1,"tnum" 1,"lnum" 1;
+}
+.pricing-note{
+  font-family:var(--jp);font-size:11px;color:rgba(153,177,198,0.4);
+  margin-bottom:28px;font-feature-settings:"kern" 1,"palt" 1;
+}
+.pricing-items{
+  display:flex;flex-direction:column;gap:10px;margin-bottom:28px;text-align:left;
+}
+.pricing-item{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--jp);font-size:13px;color:var(--dim);
+  font-feature-settings:"kern" 1,"palt" 1;
+}
+.pi-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--b5);flex-shrink:0;
+}
+.pricing-update{
+  font-family:var(--jp);font-size:11px;
+  color:rgba(106,139,198,0.55);margin-bottom:20px;
+  padding:10px;background:rgba(42,69,96,0.2);border-radius:8px;
+  font-feature-settings:"kern" 1,"palt" 1;
+}
+
+/* ── FOOTER ── */
+footer{
+  border-top:0.5px solid var(--faint);
+  padding:clamp(24px,4vw,40px) clamp(20px,5vw,80px);
+  display:flex;flex-direction:column;gap:16px;
+  align-items:center;
+}
+@media(min-width:640px){
+  footer{flex-direction:row;justify-content:space-between}
+}
+.footer-logo{font-family:var(--en);font-size:11px;letter-spacing:0.26em;color:rgba(240,238,232,0.25)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.footer-link{font-family:var(--en);font-size:10px;letter-spacing:0.06em;color:rgba(153,177,198,0.25);cursor:pointer}
+.footer-copy{font-family:var(--en);font-size:10px;color:rgba(153,177,198,0.2)}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── STICKY BUY — mobile ── */
+.sticky-cta{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;
+  padding:12px 20px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(7,9,15,0.98) 70%,transparent);
+  z-index:90;
+}
+@media(max-width:640px){.sticky-cta{display:block}}
+.sticky-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 0 24px;height:56px;
+  background:var(--ink);border:none;border-radius:28px;
+  cursor:pointer;width:100%;text-decoration:none;
+  box-shadow:0 4px 24px rgba(106,139,198,0.2);
+}
+.sb-label{font-family:var(--jp);font-size:14px;font-weight:700;color:var(--b0);letter-spacing:0.04em}
+.sb-price{font-family:var(--en);font-size:13px;font-weight:500;color:rgba(7,9,15,0.45)}
+.sb-arr{width:40px;height:40px;border-radius:50%;background:var(--b0);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink)}
+
+/* safe area */
+@supports(padding:max(0px)){
+  footer{padding-bottom:max(clamp(24px,4vw,40px),env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{transition:none}.strip-track,.testi-track{animation:none}
+}
+
+/* ══════════════════════════════════════
+   INTERACTIVE CARD SECTION
+   ══════════════════════════════════════ */
+.card-section {
+  padding: clamp(64px,10vh,120px) clamp(20px,5vw,80px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(180deg, rgba(13,21,32,0.4) 0%, transparent 100%);
+}
+@media(min-width:800px){
+  .card-section{ grid-template-columns: 1fr 1fr; }
+}
+
+/* card stage */
+.card-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.card-stage-wrap::before {
+  content: '';
+  position: absolute;
+  width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,69,96,0.3) 0%, transparent 65%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.card-hint {
+  margin-top: 14px;
+  font-family: var(--en);
+  font-size: 10px; letter-spacing: 0.12em;
+  color: rgba(129,158,196,0.3); text-align: center;
+}
+
+/* pills around card */
+.cpill {
+  position: absolute;
+  font-family: var(--en); font-size: 9px; letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border: 0.5px solid rgba(106,139,198,0.18);
+  color: rgba(153,177,198,0.45);
+  background: rgba(13,21,32,0.8);
+  border-radius: 2px; pointer-events: none; z-index: 6;
+  white-space: nowrap;
+}
+.cp1 { top: 12%; right: -4%; }
+.cp2 { bottom: 22%; left: -6%; }
+.cp3 { top: 40%; left: -8%; }
+@media(max-width:600px){
+  .cp1 { right: 0; top: 6%; }
+  .cp2 { left: 0; bottom: 14%; }
+  .cp3 { display: none; }
+}
+
+/* 3D card */
+.ic-scene {
+  width: clamp(200px, 22vw, 280px);
+  height: clamp(300px, 33vw, 420px);
+  perspective: 1000px; perspective-origin: 50% 38%;
+  cursor: grab; position: relative; z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+}
+.ic-scene:active { cursor: grabbing; }
+.ic-card {
+  width: 100%; height: 100%;
+  position: relative; transform-style: preserve-3d;
+  transition: transform 0.09s ease-out;
+  border-radius: 20px;
+}
+.ic-face {
+  position: absolute; inset: 0;
+  border-radius: 20px; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.ic-front {
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.7),
+    0 18px 48px rgba(7,9,15,0.9),
+    0 40px 80px rgba(7,9,15,0.45),
+    inset 0 0 0 0.5px rgba(129,158,196,0.1);
+}
+/* paper grain */
+.ic-front::before {
+  content: ''; position: absolute; inset: 0; z-index: 10; border-radius: 20px;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.006) 2px,rgba(255,255,255,0.006) 3px),
+    repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(255,255,255,0.004) 3px,rgba(255,255,255,0.004) 4px);
+  pointer-events: none;
+}
+/* specular highlight — follows mouse */
+.ic-front::after {
+  content: ''; position: absolute; inset: 0; z-index: 12; border-radius: 20px;
+  background: radial-gradient(
+    ellipse 65% 50% at var(--hx, 30%) var(--hy, 22%),
+    rgba(155,190,230,0.11) 0%,
+    rgba(129,158,196,0.03) 45%,
+    transparent 70%
+  );
+  pointer-events: none; transition: background 0.1s;
+}
+.ic-card-bg {
+  position: absolute; inset: 0; border-radius: 20px;
+  overflow: hidden; background: #0B1220;
+}
+/* foil strip */
+.ic-foil {
+  height: 4px;
+  background: linear-gradient(90deg,#1A2A3A 0%,#6A8BC6 25%,#B8D4EC 50%,#6A8BC6 75%,#1A2A3A 100%);
+  position: relative;
+}
+.ic-foil::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, transparent 100%);
+}
+.ic-inner { padding: 18px 18px 16px; }
+.ic-brand {
+  font-family: var(--en); font-size: 7px; letter-spacing: 0.26em;
+  color: rgba(240,238,232,0.35); margin-bottom: 10px;
+}
+.ic-name {
+  font-family: var(--en); font-size: clamp(10px,2vw,12px); font-weight: 600;
+  letter-spacing: 0.1em; color: #F0EEE8;
+  line-height: 1.4; margin-bottom: 3px;
+}
+.ic-edition {
+  font-family: var(--en); font-size: 6px; letter-spacing: 0.18em;
+  color: #819EC4; margin-bottom: 13px;
+}
+/* scene area — package image goes here */
+.ic-scene-img {
+  width: 100%; aspect-ratio: 3/2;
+  border-radius: 9px; background: #07090F;
+  position: relative; overflow: hidden; margin-bottom: 12px;
+}
+/*
+  ╔══════════════════════════════════════
+  CARD SCENE IMAGE SLOT
+  .ic-scene-img の中の .ic-img-placeholder を
+  削除して <img> タグに差し替えてください:
+  <img src="画像URL" style="width:100%;height:100%;object-fit:cover;opacity:.85">
+  ╚══════════════════════════════════════
+*/
+.ic-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  background: #07090F;
+}
+.ic-img-placeholder::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(42,69,96,0.45) 0%, transparent 65%);
+}
+/* abstract avatar figure */
+.ic-fig { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); }
+.ic-fh {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #B8C4D0, #626E7A);
+  margin: 0 auto; position: relative;
+  box-shadow: 0 0 12px rgba(106,139,198,0.28), 0 3px 10px rgba(0,0,0,0.7);
+}
+.ic-fh::before {
+  content: ''; position: absolute;
+  width: 3px; height: 3px; border-radius: 50%; background: #0A0C12;
+  top: 10px; left: 6px; box-shadow: 9px 0 0 #0A0C12;
+}
+.ic-fh::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset -2px -2px 6px rgba(106,139,198,0.22);
+}
+.ic-fb {
+  width: 22px; height: 40px;
+  background: radial-gradient(ellipse at 38% 28%, #A8B4C0, #525A62);
+  border-radius: 11px 11px 9px 9px;
+  margin: 0 auto; position: relative; top: -2px;
+  box-shadow: 0 0 10px rgba(106,139,198,0.18), 0 4px 10px rgba(0,0,0,0.6);
+}
+.ic-fs {
+  width: 32px; height: 6px; border-radius: 50%;
+  background: rgba(0,0,0,0.45); margin: 2px auto 0; filter: blur(2px);
+}
+.ic-scene-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(42,69,96,0.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+.ic-scene-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(7,9,15,0.5) 100%);
+  pointer-events: none;
+}
+.ic-verb {
+  position: absolute; top: 8px; right: 9px;
+  font-family: var(--en); font-size: 6px; letter-spacing: 0.14em;
+  color: #819EC4; opacity: 0.75;
+}
+/* card footer */
+.ic-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+.ic-count {
+  font-family: var(--en);
+  font-size: clamp(24px,5vw,32px); font-weight: 300;
+  color: #F0EEE8; letter-spacing: -0.04em; line-height: 1;
+  font-feature-settings: "kern" 1,"tnum" 1,"lnum" 1;
+}
+.ic-count-sub {
+  font-family: var(--en); font-size: 6px; letter-spacing: 0.13em;
+  color: rgba(240,238,232,0.32); display: block; margin-top: 2px;
+}
+.ic-cr { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.ic-logo-sm { font-family: var(--en); font-size: 7px; letter-spacing: 0.2em; color: rgba(129,158,196,0.2); }
+.ic-new {
+  font-family: var(--en); font-size: 7px; letter-spacing: 0.14em;
+  padding: 3px 9px;
+  background: linear-gradient(135deg, #2A4560, #6A8BC6);
+  color: #F0EEE8; border-radius: 2px; font-weight: 500;
+}
+/* back face */
+.ic-back {
+  position: absolute; inset: 0; border-radius: 20px;
+  background: #0B1220;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+  border: 0.5px solid rgba(129,158,196,0.08);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px 20px; gap: 11px;
+}
+.ic-bfoil { height: 2px; width: 52px; background: linear-gradient(90deg,#2A4560,#6A8BC6,#2A4560); border-radius: 1px; }
+.ic-bbrand { font-family: var(--en); font-size: 7px; letter-spacing: 0.24em; color: rgba(129,158,196,0.28); }
+.ic-btitle { font-family: var(--jp); font-size: clamp(11px,2vw,13px); font-weight: 700; color: #F0EEE8; text-align: center; line-height: 1.6; letter-spacing: 0.04em; font-feature-settings:"kern" 1,"palt" 1; }
+.ic-bdesc { font-family: var(--jp); font-size: clamp(9px,1.6vw,11px); color: rgba(240,238,232,0.38); text-align: center; line-height: 1.8; font-feature-settings:"kern" 1,"palt" 1; }
+.ic-bverbs { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.ic-bv { font-family: var(--en); font-size: 8px; letter-spacing: 0.08em; padding: 2px 8px; border: 0.5px solid rgba(106,139,198,0.18); color: rgba(129,158,196,0.45); border-radius: 2px; }
+.ic-bprice { font-family: var(--en); font-size: clamp(20px,4vw,26px); font-weight: 300; color: #F0EEE8; letter-spacing: -0.03em; font-feature-settings:"kern" 1,"tnum" 1,"lnum" 1; }
+.ic-bpsub { font-family: var(--jp); font-size: clamp(8px,1.4vw,10px); color: rgba(129,158,196,0.3); text-align: center; font-feature-settings:"kern" 1,"palt" 1; }
+
+/* ground shadow */
+.ic-shadow {
+  width: 200px; height: 18px; border-radius: 50%;
+  background: rgba(7,9,15,0.75); filter: blur(9px);
+  margin: -6px auto 0; position: relative; z-index: 1;
+  transition: transform 0.09s, opacity 0.09s;
+}
+/* shadow absolute in hero */
+.hero-right .ic-shadow {
+  position: absolute;
+  bottom: clamp(48px,6vh,72px);
+  left: 50%; transform: translateX(-50%);
+  margin: 0;
+}
+
+@media(min-width:800px){.card-section{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">import</a>
+  <div class="nav-hide">
+    <a href="#features" class="nav-link">機能</a>
+    <a href="#pricing" class="nav-link">価格</a>
+    <a href="#about" class="nav-link">について</a>
+  </div>
+  <a href="#pricing" class="nav-cta">今すぐ入手する</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="ey-l"></span>
+      ESSENTIAL VERBS 400 — REMAKE EDITION
+      <span class="ey-l"></span>
+    </div>
+    <h1 class="hero-title">
+      動詞は、<em>感覚</em>で<br>インポートする。
+    </h1>
+    <p class="hero-sub">
+      400の句動詞を3D映像と音響で体感する。<br>
+      TikTokをながら見する感覚で、<br>英語が自然に身についていく。
+    </p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">
+        今すぐ入手する
+        <span class="btn-price">¥4,190</span>
+      </a>
+      <a href="#features" class="btn-ghost">詳しく見る <span class="ghost-arr">→</span></a>
+    </div>
+    <div class="hero-meta">
+      <div class="hm-st">
+        <div class="hm-num">400</div>
+        <div class="hm-lbl">VERB EXPRESSIONS</div>
+      </div>
+      <div class="hm-st">
+        <div class="hm-num">3D</div>
+        <div class="hm-lbl">IMMERSIVE</div>
+      </div>
+      <div class="hm-st">
+        <div class="hm-num" style="font-family:var(--jp);font-weight:700;font-size:clamp(16px,2vw,20px)">即時</div>
+        <div class="hm-lbl">ACCESS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — interactive card -->
+  <div class="hero-right">
+    <div class="hpill hp1">take off</div>
+    <div class="hpill hp2">carry out</div>
+    <div class="hpill hp3">give up</div>
+    <div class="hpill hp4">move on</div>
+
+    <div class="ic-scene" id="ic-scene">
+      <div class="ic-card" id="ic-card">
+
+        <!-- FRONT -->
+        <div class="ic-face ic-front" id="ic-front">
+          <div class="ic-card-bg">
+            <div class="ic-foil"></div>
+            <div class="ic-inner">
+              <div class="ic-brand">import</div>
+              <div class="ic-name">ESSENTIAL<br>VERBS</div>
+              <div class="ic-edition">REMAKE EDITION</div>
+              <div class="ic-scene-img">
+                <!--
+                ════════════════════════════
+                CARD IMAGE — ここを差し替え
+                この ic-img-placeholder を削除して:
+                <img src="画像URL" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:.85">
+                ════════════════════════════
+                -->
+                <div class="ic-img-placeholder">
+                  <div class="ic-fig">
+                    <div class="ic-fh"></div>
+                    <div class="ic-fb"></div>
+                    <div class="ic-fs"></div>
+                  </div>
+                  <div class="ic-scene-glow"></div>
+                </div>
+                <div class="ic-scene-overlay"></div>
+                <div class="ic-verb">give up</div>
+              </div>
+              <div class="ic-footer">
+                <div>
+                  <span class="ic-count">400</span>
+                  <span class="ic-count-sub">VERB EXPRESSIONS</span>
+                </div>
+                <div class="ic-cr">
+                  <span class="ic-logo-sm">import</span>
+                  <span class="ic-new">NEW</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK -->
+        <div class="ic-face ic-back">
+          <div class="ic-bfoil"></div>
+          <div class="ic-bbrand">ESSENTIAL VERBS 400</div>
+          <div class="ic-btitle">動詞は、感覚で<br>インポートする。</div>
+          <div class="ic-bdesc">
+            400の句動詞を3D映像と音響で体感。<br>
+            覚えようとしなくても、気づいたら身についている。
+          </div>
+          <div class="ic-bverbs">
+            <span class="ic-bv">give up</span><span class="ic-bv">take off</span>
+            <span class="ic-bv">go on</span><span class="ic-bv">break down</span>
+            <span class="ic-bv">look into</span><span class="ic-bv">carry out</span>
+          </div>
+          <div style="text-align:center">
+            <div class="ic-bprice">¥4,190</div>
+            <div class="ic-bpsub">既存購入者: 無料アップデート</div>
+          </div>
+          <div class="ic-bfoil"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="ic-shadow" id="ic-shadow"></div>
+    <div class="card-hint" style="position:absolute;bottom:clamp(20px,3vh,32px);left:50%;transform:translateX(-50%);white-space:nowrap">
+      drag to tilt &nbsp;·&nbsp; click / tap to flip
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES GRID ══ -->
+<section id="features">
+  <div class="reveal">
+    <div class="section-label"><span class="sl-line"></span>FEATURES</div>
+    <h2 class="section-title">なぜ、<em>感覚</em>に<br>入ってくるのか。</h2>
+  </div>
+  <div class="feat-accordion reveal" id="feat-accordion">
+    <div class="feat-item" data-idx="0">
+      <button class="feat-trigger" aria-expanded="false">
+        <div class="feat-trigger-left">
+          <span class="feat-trigger-idx">01 — VISION</span>
+          <span class="feat-trigger-title">ダイナミック 3D映像</span>
+        </div>
+        <span class="feat-trigger-arrow">+</span>
+      </button>
+      <div class="feat-body">
+        <div class="feat-body-inner">アバターの動き、関係性、動的な視点。動作の感覚を映像で直接インストール。</div>
+      </div>
+    </div>
+    <div class="feat-item" data-idx="1">
+      <button class="feat-trigger" aria-expanded="false">
+        <div class="feat-trigger-left">
+          <span class="feat-trigger-idx">02 — SOUND</span>
+          <span class="feat-trigger-title">没入サウンドスケープ</span>
+        </div>
+        <span class="feat-trigger-arrow">+</span>
+      </button>
+      <div class="feat-body">
+        <div class="feat-body-inner">精密に設計された音響が言葉の意味を感覚に変換する。自然と記憶に刻まれる。</div>
+      </div>
+    </div>
+    <div class="feat-item" data-idx="2">
+      <button class="feat-trigger" aria-expanded="false">
+        <div class="feat-trigger-left">
+          <span class="feat-trigger-idx">03 — DESIGN</span>
+          <span class="feat-trigger-title">ViewFixation Frame</span>
+        </div>
+        <span class="feat-trigger-arrow">+</span>
+      </button>
+      <div class="feat-body">
+        <div class="feat-body-inner">視線固定で目の疲れを最小化。毎日続けられる、疲れない設計。</div>
+      </div>
+    </div>
+    <div class="feat-item" data-idx="3">
+      <button class="feat-trigger" aria-expanded="false">
+        <div class="feat-trigger-left">
+          <span class="feat-trigger-idx">04 — UX</span>
+          <span class="feat-trigger-title">ながら見の感覚</span>
+        </div>
+        <span class="feat-trigger-arrow">+</span>
+      </button>
+      <div class="feat-body">
+        <div class="feat-body-inner">TikTokやReelsをスワイプする感覚で学べる。覚えようとしなくていい。</div>
+      </div>
+    </div>
+    <div class="feat-item" data-idx="4">
+      <button class="feat-trigger" aria-expanded="false">
+        <div class="feat-trigger-left">
+          <span class="feat-trigger-idx">05 — ACCESS</span>
+          <span class="feat-trigger-title">即時アクセス</span>
+        </div>
+        <span class="feat-trigger-arrow">+</span>
+      </button>
+      <div class="feat-body">
+        <div class="feat-body-inner">購入後すぐに全コンテンツにアクセス。スマホでもPCでも同じ体験。</div>
+      </div>
+    </div>
+    <div class="feat-item" data-idx="5">
+      <button class="feat-trigger" aria-expanded="false">
+        <div class="feat-trigger-left">
+          <span class="feat-trigger-idx">06 — VALUE</span>
+          <span class="feat-trigger-title">既存購入者は無料</span>
+        </div>
+        <span class="feat-trigger-arrow">+</span>
+      </button>
+      <div class="feat-body">
+        <div class="feat-body-inner">すでにお持ちの方はRemakerEditionへの更新が完全無料。</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /FEATURES GRID -->
+
+<!-- ══ PACKAGE SECTION ══ -->
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(13,21,32,0.3) 100%)">
+  <div class="pkg-section reveal">
+    <div>
+      <div class="section-label"><span class="sl-line"></span>PACKAGE</div>
+      <h2 class="section-title">プロダクトを<br><em>手に取って</em>みる。</h2>
+      <p class="section-body" style="max-width:380px;margin-bottom:28px">
+        クリック/タップでパッケージを裏返して、収録内容や価格を確認できる。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:5px;height:5px;border-radius:50%;background:var(--b5)"></div>
+          <span style="font-family:var(--jp);font-size:13px;color:var(--dim)">400の句動詞を完全収録</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:5px;height:5px;border-radius:50%;background:var(--b5)"></div>
+          <span style="font-family:var(--jp);font-size:13px;color:var(--dim)">3D映像と音響で体感</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:5px;height:5px;border-radius:50%;background:var(--b5)"></div>
+          <span style="font-family:var(--jp);font-size:13px;color:var(--dim)">既存購入者は無料でアップデート</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PACKAGE IMAGE SLOT 2 -->
+    <div class="pkg-section-visual">
+      <!--
+      ════════════════════════════════════════
+      PACKAGE IMAGE — ここに画像を追加
+      <div class="pkg-section-placeholder"> を削除して
+      下の img タグを使ってください:
+
+      <img
+        class="pkg-section-img"
+        src="あなたのパッケージ画像のURL"
+        alt="Essential Verbs 400 パッケージ"
+      >
+      ════════════════════════════════════════
+      -->
+      <div class="pkg-section-placeholder">
+        <div style="font-size:20px;position:relative;z-index:1">↑</div>
+        <span style="position:relative;z-index:1">PACKAGE IMAGE</span>
+        <span style="font-size:8px;opacity:0.6;position:relative;z-index:1">クリックで裏返るカードに差し替え可</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section>
+  <div class="reveal" style="text-align:center;margin-bottom:40px">
+    <div class="section-label" style="justify-content:center"><span class="sl-line"></span>REVIEWS<span class="sl-line"></span></div>
+    <h2 class="section-title">使ってみた声</h2>
+  </div>
+  <div class="testimonials reveal">
+    <div class="testi-track">
+      <div class="testi-card">
+        <div class="testi-name">@user_a</div>
+        <div class="testi-handle">Instagram</div>
+        <div class="testi-text">映像で見ると本当に頭に入ってくる感覚が違う。give upを「諦める」じゃなくて「手を離す感覚」で覚えられた。</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-name">@english_learner</div>
+        <div class="testi-handle">Twitter / X</div>
+        <div class="testi-text">TikTokみたいに気軽に見れるのに、気づいたら句動詞を使えるようになってた。他の教材と全然違う。</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-name">@study_gram</div>
+        <div class="testi-handle">Instagram</div>
+        <div class="testi-text">3D映像の質が高くて、見てるだけで楽しい。音響も没入感があって続けやすい。</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-name">@daily_english</div>
+        <div class="testi-handle">Instagram</div>
+        <div class="testi-text">Remake版になってからさらにクオリティ上がった。既存購入者なので無料でアップデートできてありがたい。</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-name">@yuki_english</div>
+        <div class="testi-handle">Twitter / X</div>
+        <div class="testi-text">スキマ時間に数本見るだけで全然違う。暗記してる感じがしないのに使えるようになってるのが不思議。</div>
+      </div>
+      <!-- duplicate -->
+      <div class="testi-card">
+        <div class="testi-name">@user_a</div>
+        <div class="testi-handle">Instagram</div>
+        <div class="testi-text">映像で見ると本当に頭に入ってくる感覚が違う。give upを「諦める」じゃなくて「手を離す感覚」で覚えられた。</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-name">@english_learner</div>
+        <div class="testi-handle">Twitter / X</div>
+        <div class="testi-text">TikTokみたいに気軽に見れるのに、気づいたら句動詞を使えるようになってた。他の教材と全然違う。</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-name">@study_gram</div>
+        <div class="testi-handle">Instagram</div>
+        <div class="testi-text">3D映像の質が高くて、見てるだけで楽しい。音響も没入感があって続けやすい。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+
+
+
+<section id="pricing" style="text-align:center">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center"><span class="sl-line"></span>PRICING<span class="sl-line"></span></div>
+    <h2 class="section-title">シンプルに、<br><em>一つだけ。</em></h2>
+    <p class="section-body" style="max-width:360px;margin:0 auto">迷わせない。一つのプロダクト、一つの価格。</p>
+  </div>
+  <div class="pricing-card reveal">
+    <div class="pricing-eyebrow">ESSENTIAL VERBS 400 — REMAKE EDITION</div>
+    <div class="pricing-title">400の句動詞を<br>感覚でインポートする。</div>
+    <div class="pricing-price">¥4,190</div>
+    <div class="pricing-note">買い切り — 追加課金なし</div>
+    <div class="pricing-update">
+      既存購入者の方は無料でRemakerEditionにアップデートできます。
+    </div>
+    <div class="pricing-items">
+      <div class="pricing-item"><div class="pi-dot"></div>400の句動詞を完全収録</div>
+      <div class="pricing-item"><div class="pi-dot"></div>3D映像と音響による没入体験</div>
+      <div class="pricing-item"><div class="pi-dot"></div>ViewFixation Frame搭載</div>
+      <div class="pricing-item"><div class="pi-dot"></div>購入後すぐにアクセス可能</div>
+      <div class="pricing-item"><div class="pi-dot"></div>スマホ・PC両対応</div>
+    </div>
+    <a href="#" class="btn-primary" style="width:100%;justify-content:center">
+      今すぐ入手する
+      <span class="btn-price">¥4,190</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="footer-logo">import</div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">利用規約</a>
+    <a href="#" class="footer-link">特定商取引法</a>
+    <a href="#" class="footer-link">プライバシーポリシー</a>
+  </div>
+  <div class="footer-copy">© 2026 import</div>
+</footer>
+
+<!-- STICKY BUY — mobile -->
+<div class="sticky-cta" id="sticky-cta">
+  <a href="#pricing" class="sticky-btn">
+    <span class="sb-label">今すぐ入手する</span>
+    <span class="sb-price">¥4,190</span>
+    <span class="sb-arr">→</span>
+  </a>
+</div>
+
+<script>
+// ── SCROLL REVEAL ──
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.08});
+  els.forEach(function(el){ obs.observe(el); });
+})();
+
+// ── STICKY CTA — hide when pricing visible ──
+(function(){
+  var sticky = document.getElementById('sticky-cta');
+  var pricing = document.getElementById('pricing');
+  if(!sticky||!pricing) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      sticky.style.opacity = e.isIntersecting ? '0' : '1';
+      sticky.style.pointerEvents = e.isIntersecting ? 'none' : 'auto';
+    });
+  },{threshold:0.1});
+  obs.observe(pricing);
+  sticky.style.transition = 'opacity .3s';
+})();
+
+// ── SMOOTH NAV ──
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id = this.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+// ── INTERACTIVE CARD ──
+(function(){
+  var scene = document.getElementById('ic-scene');
+  var card  = document.getElementById('ic-card');
+  var front = document.getElementById('ic-front');
+  var gs    = document.getElementById('ic-shadow');
+  if(!scene||!card) return;
+
+  var flipped=false, drag=false, dragged=false;
+  var sx=0,sy=0,downX=0,downY=0;
+  var crx=0,cry=0,trx=0,try_=0;
+  var THRESH=5;
+  var isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+  var isMob=function(){return window.innerWidth<800};
+
+  function lerp(a,b,t){return a+(b-a)*t}
+  (function loop(){
+    crx=lerp(crx,trx,0.11); cry=lerp(cry,try_,0.11);
+    if(!flipped&&!isMob()){
+      card.style.transform='rotateX('+crx+'deg) rotateY('+cry+'deg)';
+    }
+    var lift=Math.abs(crx)+Math.abs(cry);
+    if(gs){
+      gs.style.transform='scaleX('+Math.max(0.45,1-lift*0.009)+')';
+      gs.style.opacity=Math.max(0.15,0.55-lift*0.012);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  function flip(){
+    flipped=!flipped; trx=0; try_=0;
+    card.style.transition='transform 0.55s cubic-bezier(0.4,0,0.2,1)';
+    card.style.transform=flipped?'rotateY(180deg)':'rotateY(0deg)';
+    setTimeout(function(){card.style.transition='transform 0.09s ease-out'},600);
+  }
+
+  if(isTouch){
+    scene.addEventListener('touchstart',function(e){
+      var t=e.touches[0]; dragged=false; downX=t.clientX; downY=t.clientY;
+    },{passive:true});
+    scene.addEventListener('touchmove',function(e){
+      var t=e.touches[0];
+      if(Math.abs(t.clientX-downX)>THRESH||Math.abs(t.clientY-downY)>THRESH) dragged=true;
+    },{passive:true});
+    scene.addEventListener('touchend',function(){if(!dragged)flip(); dragged=false;});
+  } else {
+    scene.addEventListener('mousedown',function(e){
+      drag=true; dragged=false;
+      sx=e.clientX; sy=e.clientY; downX=e.clientX; downY=e.clientY;
+      card.style.transition='none';
+    });
+    window.addEventListener('mousemove',function(e){
+      var r=scene.getBoundingClientRect();
+      var nx=(e.clientX-r.left)/r.width, ny=(e.clientY-r.top)/r.height;
+      if(nx>=0&&nx<=1&&ny>=0&&ny<=1){
+        if(front){front.style.setProperty('--hx',Math.round(nx*100)+'%'); front.style.setProperty('--hy',Math.round(ny*100)+'%');}
+        if(!drag&&!isMob()){trx=-(ny-0.5)*14; try_=(nx-0.5)*18;}
+      }
+      if(!drag)return;
+      if(Math.abs(e.clientX-downX)>THRESH||Math.abs(e.clientY-downY)>THRESH) dragged=true;
+      try_=Math.max(-24,Math.min(24,(e.clientX-sx)/3.5));
+      trx=Math.max(-18,Math.min(18,-(e.clientY-sy)/3.5));
+    });
+    window.addEventListener('mouseup',function(e){
+      if(drag){if(!dragged)flip(); drag=false; dragged=false; trx=0; try_=0;}
+    });
+    scene.addEventListener('mouseleave',function(){if(!drag){trx=0;try_=0;}});
+  }
+  window.addEventListener('resize',function(){
+    if(isMob()){card.style.transform=flipped?'rotateY(180deg)':'rotateY(0deg)';}
+  });
+})();
+
+
+// ── FEATURES ACCORDION + FLOATING IMAGE ──
+(function(){
+  var items      = document.querySelectorAll('.feat-item');
+  var isTouchDev = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  var hideTimer  = null;
+
+  // single shared float container — created once, reused for all items
+  var floatBox = document.createElement('div');
+  floatBox.className = 'feat-float-img';
+  floatBox.setAttribute('aria-hidden','true');
+  floatBox.innerHTML = '<div class="feat-float-inner"></div><div class="feat-float-caption"></div>';
+  document.body.appendChild(floatBox);
+  var floatInner = floatBox.querySelector('.feat-float-inner');
+  var floatCap   = floatBox.querySelector('.feat-float-caption');
+
+  var svgDefs = [
+    { bg:'rgba(10,18,34,1)', cap:'3D immersive scene',
+      body:'<circle cx="200" cy="130" r="80" fill="rgba(42,69,96,0.5)"/><circle cx="200" cy="130" r="52" fill="rgba(58,90,130,0.4)"/><circle cx="200" cy="130" r="28" fill="rgba(106,139,198,0.35)"/><circle cx="200" cy="130" r="10" fill="rgba(184,212,236,0.5)"/><ellipse cx="200" cy="210" rx="70" ry="12" fill="rgba(0,0,0,0.4)"/><rect x="185" y="210" width="30" height="55" rx="4" fill="rgba(80,110,160,0.3)"/>'},
+    { bg:'rgba(8,14,28,1)', cap:'Immersive soundscape',
+      body:'<path d="M 40 140 Q 80 70,120 140 Q 160 210,200 140 Q 240 70,280 140 Q 320 210,360 140" fill="none" stroke="rgba(129,158,196,0.4)" stroke-width="2"/><path d="M 40 140 Q 80 95,120 140 Q 160 185,200 140 Q 240 95,280 140 Q 320 185,360 140" fill="none" stroke="rgba(106,139,198,0.25)" stroke-width="1.2"/><circle cx="200" cy="140" r="18" fill="rgba(106,139,198,0.2)" stroke="rgba(129,158,196,0.3)" stroke-width="0.8"/>'},
+    { bg:'rgba(9,15,30,1)', cap:'ViewFixation Frame',
+      body:'<rect x="110" y="65" width="180" height="140" rx="8" fill="rgba(26,42,64,0.5)" stroke="rgba(184,212,236,0.2)" stroke-width="0.8"/><line x1="200" y1="45" x2="200" y2="230" stroke="rgba(184,212,236,0.1)" stroke-width="0.5" stroke-dasharray="4,4"/><line x1="75" y1="135" x2="325" y2="135" stroke="rgba(184,212,236,0.1)" stroke-width="0.5" stroke-dasharray="4,4"/><circle cx="200" cy="135" r="8" fill="rgba(184,212,236,0.4)"/><circle cx="200" cy="135" r="22" fill="none" stroke="rgba(184,212,236,0.2)" stroke-width="0.8"/>'},
+    { bg:'rgba(8,13,26,1)', cap:'Swipe UX',
+      body:'<rect x="155" y="35" width="90" height="200" rx="14" fill="rgba(20,34,56,0.7)" stroke="rgba(106,139,198,0.25)" stroke-width="0.8"/><rect x="170" y="52" width="60" height="100" rx="4" fill="rgba(42,69,96,0.4)"/><rect x="170" y="160" width="60" height="8" rx="4" fill="rgba(129,158,196,0.2)"/><path d="M 185 102 L 200 86 L 215 102" fill="none" stroke="rgba(129,158,196,0.55)" stroke-width="1.5" stroke-linecap="round"/><line x1="200" y1="86" x2="200" y2="114" stroke="rgba(129,158,196,0.55)" stroke-width="1.5" stroke-linecap="round"/>'},
+    { bg:'rgba(9,16,30,1)', cap:'Instant access',
+      body:'<circle cx="200" cy="125" r="62" fill="rgba(26,42,70,0.4)" stroke="rgba(106,139,198,0.2)" stroke-width="0.8"/><circle cx="200" cy="125" r="38" fill="rgba(42,68,104,0.3)" stroke="rgba(106,139,198,0.15)" stroke-width="0.5"/><path d="M 188 125 L 200 103 L 212 125" fill="none" stroke="rgba(184,212,236,0.65)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="200" y1="103" x2="200" y2="145" stroke="rgba(184,212,236,0.65)" stroke-width="2" stroke-linecap="round"/><line x1="182" y1="158" x2="218" y2="158" stroke="rgba(184,212,236,0.3)" stroke-width="1.5" stroke-linecap="round"/>'},
+    { bg:'rgba(8,14,28,1)', cap:'Free update for existing users',
+      body:'<polygon points="200,55 222,105 278,113 238,152 248,208 200,184 152,208 162,152 122,113 178,105" fill="rgba(184,212,236,0.08)" stroke="rgba(184,212,236,0.28)" stroke-width="0.8"/><circle cx="200" cy="135" r="14" fill="rgba(184,212,236,0.2)"/>'}
+  ];
+
+  function positionFloat(rect){
+    var fw = floatBox.offsetWidth  || 300;
+    var fh = floatBox.offsetHeight || 230;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var x  = rect.right + 24;
+    if(x + fw > vw - 16) x = rect.left - fw - 24;
+    if(x < 16) x = 16;
+    var y  = rect.top + rect.height / 2 - fh / 2;
+    y = Math.max(16, Math.min(vh - fh - 16, y));
+    floatBox.style.left = x + 'px';
+    floatBox.style.top  = y + 'px';
+  }
+
+  function showFloat(idx, rect){
+    clearTimeout(hideTimer);
+    var def = svgDefs[idx];
+    if(!def) return;
+    floatInner.innerHTML =
+      '<svg viewBox="0 0 400 270" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;aspect-ratio:4/3">' +
+      '<rect width="400" height="270" fill="' + def.bg + '"/>' + def.body + '</svg>';
+    floatCap.textContent = def.cap;
+    floatBox.classList.remove('visible');
+    requestAnimationFrame(function(){
+      positionFloat(rect);
+      requestAnimationFrame(function(){
+        floatBox.classList.add('visible');
+      });
+    });
+  }
+
+  function hideFloat(){
+    clearTimeout(hideTimer);
+    floatBox.classList.remove('visible');
+  }
+
+  items.forEach(function(item){
+    var idx     = parseInt(item.getAttribute('data-idx'));
+    var trigger = item.querySelector('.feat-trigger');
+    var arrow   = item.querySelector('.feat-trigger-arrow');
+
+    trigger.addEventListener('click', function(){
+      var isOpen = item.classList.contains('active');
+      items.forEach(function(it){
+        it.classList.remove('active');
+        var a = it.querySelector('.feat-trigger-arrow');
+        var t = it.querySelector('.feat-trigger');
+        if(a) a.textContent = '+';
+        if(t) t.setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('active');
+        if(arrow) arrow.textContent = '×';
+        trigger.setAttribute('aria-expanded','true');
+      }
+    });
+
+    if(!isTouchDev){
+      trigger.addEventListener('mouseenter', function(){
+        showFloat(idx, trigger.getBoundingClientRect());
+      });
+      trigger.addEventListener('mouseleave', function(){
+        hideTimer = setTimeout(hideFloat, 80);
+      });
+    }
+  });
+
+  window.addEventListener('scroll', function(){ hideFloat(); }, {passive:true});
+})();
+
+</script>
+
+
+</body>
+</html>
